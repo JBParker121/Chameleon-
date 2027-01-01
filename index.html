@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Chameleon scorekeeper</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#072a1f"><meta name="apple-mobile-web-app-title" content="Chameleon">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0c3b2c;--deep:#072a1f;--leaf:#17604a;--ink:#06201a;--text:#f2fbe8;--soft:#b9d8c4;--lead:#a5d83b}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--text);color-scheme:dark;font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1,h2,.num{font-family:Chango,Figtree,system-ui,sans-serif;font-weight:400;line-height:1.1}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;min-height:48px;border-radius:14px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:620px;margin:auto;padding-inline:16px}
+.main{background:var(--text);color:var(--ink);font-weight:800;width:100%;min-height:56px;font-size:18px}
+.quiet{background:var(--leaf);color:var(--text);font-weight:700;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--deep);overflow:hidden}
+header .wrap{padding-top:16px}
+#head{font-size:clamp(25px,7.4vw,36px);overflow-wrap:anywhere}
+#sub{color:var(--soft);margin-top:4px;min-height:25px}
+header svg{display:block;width:calc(100% + 32px);margin:-4px -16px 0;height:auto}
+.skin{fill:var(--lead);transition:fill .7s}.tail{stroke:var(--lead);transition:stroke .7s}
+</style>
+<header><div class="wrap">
+<div aria-live="polite"><h1 id="head">Who's playing?</h1><p id="sub">Add three to eight players.</p></div>
+<svg viewBox="0 0 420 212" aria-hidden="true">
+<defs><clipPath id="b"><path d="M95 140C100 85 160 52 215 62C235 65 248 58 262 38C272 24 292 27 302 44C327 56 347 74 354 92C347 105 322 110 297 109C282 131 250 148 200 150C160 152 130 150 95 140Z"/></clipPath></defs>
+<path fill="#0f4a38" d="M-10 90C50 20 90 30 130 0H-10ZM430 130C350 110 370 40 300 0H430Z"/>
+<path fill="#17604a" d="M-10 212C10 150 60 130 110 128C96 172 60 205 20 212ZM430 60C396 62 372 88 366 128C402 126 424 108 430 96Z"/>
+<path fill="none" stroke="#0f4a38" stroke-width="3" d="M0 205C30 170 66 146 104 131M428 66C402 80 384 100 369 125"/>
+<path fill="none" stroke="#7a4526" stroke-width="20" stroke-linecap="round" d="M-10 184C90 166 210 184 430 164"/>
+<path fill="none" stroke="#9c5f38" stroke-width="5" stroke-linecap="round" d="M-10 178C90 160 210 178 430 158"/>
+<g fill="none" class="tail" stroke-linecap="round" stroke-linejoin="round" stroke-width="15">
+<path d="M170 138L154 156L164 172M262 130L276 150L266 170" style="filter:brightness(.72)"/>
+<path d="M118 128C66 126 34 150 38 176C42 204 84 204 84 178C84 162 64 162 63 176" stroke-width="14"/>
+</g>
+<path class="skin" d="M95 140C100 85 160 52 215 62C235 65 248 58 262 38C272 24 292 27 302 44C327 56 347 74 354 92C347 105 322 110 297 109C282 131 250 148 200 150C160 152 130 150 95 140Z"/>
+<g clip-path="url(#b)"><path fill="#06201a" opacity=".2" d="M80 128C140 142 250 138 300 104L360 104V170H80Z"/>
+<path fill="none" stroke="#06201a" opacity=".26" stroke-width="11" stroke-linecap="round" d="M142 74C136 92 138 108 144 120M176 58C170 82 172 104 178 122M212 56C206 80 208 102 212 118M244 62C240 80 242 94 244 106"/>
+<path fill="none" stroke="#fff" opacity=".45" stroke-width="7" d="M100 124C108 84 160 56 215 66C236 68 252 58 264 42"/></g>
+<g fill="none" class="tail" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M146 134L128 154L142 172M238 134L250 154L238 172"/></g>
+<path fill="none" stroke="#06201a" stroke-width="3.5" stroke-linecap="round" d="M350 93C334 99 318 97 306 91"/>
+<circle class="skin" cx="303" cy="68" r="20"/><circle cx="303" cy="68" r="20" fill="#06201a" opacity=".25"/><circle cx="306" cy="67" r="11" fill="#fff"/><circle cx="309" cy="69" r="6" fill="#06201a"/>
+</svg></div></header>
+
+<style>
+main{padding-block:16px 40px}
+.hint{font-weight:700;margin-bottom:10px}
+#rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 1.3em;gap:12px;align-items:center;width:100%;min-height:62px;padding:8px 16px;text-align:left;color:var(--ink);background:var(--c)}
+.row:active{transform:scale(.98)}
+.row b{display:block;font-weight:800;font-size:19px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{font-size:14px;font-weight:700}
+.pips{display:flex;gap:4px}.pips i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink)}.pips .on{background:var(--ink)}
+.row .num{font-size:30px;text-align:right}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.bar button{flex:1 1 auto}
+#again{margin-bottom:16px}
+h2{font-size:21px;margin:32px 0 6px}
+.log{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border-top:2px solid var(--leaf);border-radius:0;padding:10px 0}
+.log span:first-child{color:var(--soft)}.log b{overflow-wrap:anywhere}.log u{font-size:15px}
+.note{color:var(--soft);font-size:15px;margin-top:14px}
+.p{display:grid;grid-template-columns:44px minmax(0,1fr) 48px;gap:8px;align-items:center;margin-bottom:8px}
+.p i{width:36px;height:36px;border-radius:50%;background:var(--c)}
+.p input{height:50px;border-radius:14px;border:2px solid var(--leaf);background:var(--deep);padding:0 14px;width:100%}
+.p input::placeholder{color:var(--soft)}
+.p button,.step button{background:var(--leaf);font-size:24px;width:48px;line-height:1}
+button:disabled{opacity:.35}
+.step{display:flex;align-items:center;gap:14px;margin:22px 0}.step span{flex:1;font-weight:700}.step .num{font-size:28px;min-width:1.5em;text-align:center}
+</style>
+<main class="wrap">
+<section id="game" hidden>
+<button id="again" class="main">Play again</button>
+<p class="hint" id="hint">Tap whoever was the Chameleon</p>
+<div id="rows"></div>
+<div class="bar"><button class="quiet" id="undo">Undo round</button><button class="quiet" id="edit">Players</button><button class="quiet" id="fresh">New game</button></div>
+<div id="hist"><h2>Rounds</h2><div id="logs"></div></div>
+<p class="note" id="three">With three players, a caught Chameleon gets two guesses.</p>
+</section>
+<section id="setup">
+<div id="names"></div>
+<button class="quiet" id="add" style="width:100%">Add player</button>
+<div class="step"><span>Points to win</span><button id="less" aria-label="Fewer points">−</button><output class="num" id="goal">5</output><button id="more" aria-label="More points">+</button></div>
+<button class="main" id="go">Start game</button>
+</section>
+</main>
+
+<style>
+dialog{border:0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:100%;max-width:620px;max-height:92%;background:var(--text);color:var(--ink);border-radius:24px 24px 0 0;overflow-y:auto}
+dialog::backdrop{background:#03140ecc}
+dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px)}}
+dialog h2{margin:0 0 12px;font-size:23px;overflow-wrap:anywhere}
+dialog :focus-visible{outline-color:#06201a}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{min-height:44px;padding:0 14px;background:#dfeed6;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chips [aria-pressed=true]{background:var(--c);box-shadow:inset 0 0 0 3px var(--ink)}
+.out{display:block;width:100%;text-align:left;padding:12px 16px;margin-bottom:8px;background:#dfeed6;line-height:1.3}
+.out b{display:block;font-size:18px;font-weight:800}.out small{font-size:15px}
+.out.sel{box-shadow:inset 0 0 0 3px var(--ink)}
+dialog .end{display:flex;gap:8px;margin-top:6px}.end button{flex:1;background:none;font-weight:700;border:2px solid #06201a55}
+.end .yes{background:var(--ink);color:var(--text)}
+</style>
+<dialog id="sheet" aria-labelledby="st"><h2 id="st"></h2><div class="chips" id="chips"></div><div id="outs"></div><div class="end"><button id="del">Delete round</button><button id="close">Cancel</button></div></dialog>
+<dialog id="ask" aria-labelledby="at"><h2 id="at">Start a new game?</h2><p>This clears the current scores and keeps the same players.</p><div class="end" style="margin-top:16px"><button id="no">Keep playing</button><button id="yes" class="yes">New game</button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='chameleon-score-v1';
+const COL=['#ff7264','#ffc52e','#35cdbd','#6bbcff','#bda4ff','#ff93c9','#a5d83b','#ff9f45'];
+const OUT=[['Escaped','Nobody caught them',2,0],['Caught, guessed the word','Voted out, then named the secret word',1,0],['Caught, missed the word','Voted out and guessed wrong',0,2]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blank=()=>({players:[0,1,2,3].map(i=>({id:i+1,name:'',col:i,wins:0})),next:5,goal:5,rounds:[],view:'setup',on:false});
+const ok=s=>s&&Array.isArray(s.players)&&Array.isArray(s.rounds);
+let S=blank(),cur=null;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(ok(x))S=x}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const live=()=>S.players.filter(p=>!p.gone);
+const name=p=>p.name.trim()||'Player '+(S.players.indexOf(p)+1);
+const who=id=>S.players.find(p=>p.id===id);
+const score=id=>S.rounds.reduce((t,r)=>t+(r.c===id?OUT[r.o][2]:r.in.includes(id)?OUT[r.o][3]:0),0);
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const top_=()=>{const m=Math.max(0,...live().map(p=>score(p.id)));return{m,lead:m?live().filter(p=>score(p.id)===m):[],won:m>=S.goal}};
+
+function draw(){
+ save();
+ const g=S.view==='game',t=top_(),n=S.rounds.length;
+ $('game').hidden=!g;$('setup').hidden=g;
+ document.documentElement.style.setProperty('--lead',t.lead.length===1?COL[t.lead[0].col]:COL[6]);
+ if(g){
+  const L=t.lead.map(name),last=n&&who(S.rounds[n-1].c);
+  $('head').textContent=t.won?(L.length>1?'Tie: '+list(L):L[0]+' wins!'):!n?'Ready to play':L.length>2?L.length+'-way tie at '+t.m:L.length>1?list(L)+' tied':L[0]+' leads';
+  $('sub').textContent=t.won?(L.length>1?'Score another round to break it, or play again.':'After '+n+(n>1?' rounds.':' round.')):'Round '+(n+1)+', first to '+S.goal+'.'+(last&&!last.gone?' '+name(last)+' deals.':'');
+  $('again').hidden=!t.won;
+  $('rows').innerHTML=live().map(p=>{const s=score(p.id);return`<button class="row" data-id="${p.id}" style="--c:${COL[p.col]}" aria-label="${esc(name(p))}, ${s} points. Was the Chameleon"><span><b>${esc(name(p))}</b>${p.wins?`<small>${p.wins} ${p.wins>1?'wins':'win'}</small>`:''}</span><span class="pips">${S.goal<=8?Array.from({length:S.goal},(_,i)=>`<i class="${i<s?'on':''}"></i>`).join(''):''}</span><span class="num">${s}</span></button>`}).join('');
+  $('undo').disabled=!n;$('fresh').hidden=t.won;$('hist').hidden=!n;$('three').hidden=live().length!==3;
+  $('logs').innerHTML=S.rounds.map((r,i)=>`<button class="log" data-i="${i}"><span>${i+1}</span><span><b>${esc(name(who(r.c)))}</b><br>${OUT[r.o][0]}</span><u>Edit</u></button>`).reverse().join('');
+ }else{
+  $('head').textContent="Who's playing?";$('sub').textContent='Add three to eight players.';
+  const a=live();
+  $('names').innerHTML=a.map(p=>`<div class="p" style="--c:${COL[p.col]}"><i></i><input id="n${p.id}" data-id="${p.id}" value="${esc(p.name)}" placeholder="Player ${S.players.indexOf(p)+1}" aria-label="Player name" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="next"><button data-rm="${p.id}" aria-label="Remove ${esc(name(p))}" ${a.length<4?'disabled':''}>×</button></div>`).join('');
+  $('add').disabled=a.length>7;$('goal').textContent=S.goal;$('less').disabled=S.goal<2;$('more').disabled=S.goal>19;
+  $('go').textContent=S.on?'Back to game':'Start game';
+ }
+}
+function sheet(){
+ const e=cur.i!=null,p=who(cur.c),ids=e?S.rounds[cur.i].in:live().map(x=>x.id);
+ $('st').textContent=e?'Edit round '+(cur.i+1):name(p)+' was the Chameleon';
+ $('chips').hidden=!e;
+ $('chips').innerHTML=e?ids.map(who).map(x=>`<button data-c="${x.id}" aria-pressed="${x.id===cur.c}" style="--c:${COL[x.col]}">${esc(name(x))}</button>`).join(''):'';
+ $('outs').innerHTML=OUT.map((o,i)=>`<button class="out${e&&S.rounds[cur.i].o===i?' sel':''}" data-o="${i}"><b>${o[0]}</b><small>${o[1]}. ${o[2]?esc(name(p))+' +'+o[2]:'Everyone else +2'}</small></button>`).join('');
+ $('del').hidden=!e;
+ if(!$('sheet').open)$('sheet').showModal();
+}
+const on=(id,f)=>$(id).addEventListener('click',f);
+on('rows',e=>{const b=e.target.closest('.row');if(b){cur={c:+b.dataset.id,i:null};sheet()}});
+on('logs',e=>{const b=e.target.closest('.log');if(b){const i=+b.dataset.i;cur={c:S.rounds[i].c,i};sheet()}});
+on('chips',e=>{const b=e.target.closest('[data-c]');if(b){cur.c=+b.dataset.c;sheet()}});
+on('outs',e=>{const b=e.target.closest('.out');if(!b||!cur)return;
+ const o=+b.dataset.o;
+ if(cur.i==null)S.rounds.push({c:cur.c,o,in:live().map(p=>p.id)});else Object.assign(S.rounds[cur.i],{c:cur.c,o});
+ cur=null;$('sheet').close();draw();scrollTo({top:0})});
+on('del',()=>{S.rounds.splice(cur.i,1);$('sheet').close();draw()});
+on('close',()=>$('sheet').close());on('no',()=>$('ask').close());
+for(const d of['sheet','ask'])on(d,e=>{if(e.target===$(d)&&e.clientY<$(d).getBoundingClientRect().top)$(d).close()});
+on('undo',()=>{S.rounds.pop();draw()});
+on('edit',()=>{S.view='setup';draw();scrollTo({top:0})});
+const reset=()=>{const t=top_();if(t.won)t.lead.forEach(p=>p.wins++);S.rounds=[];S.players=live();draw();scrollTo({top:0})};
+on('again',reset);on('fresh',()=>S.rounds.length?$('ask').showModal():reset());on('yes',()=>{$('ask').close();reset()});
+on('add',()=>{const u=live().map(p=>p.col),id=S.next++;S.players.push({id,name:'',col:COL.findIndex((_,i)=>!u.includes(i)),wins:0});draw();$('n'+id).focus()});
+on('names',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const p=who(+b.dataset.rm);
+ if(S.rounds.some(r=>r.in.includes(p.id))){p.name=name(p);p.gone=true}else S.players=S.players.filter(x=>x!==p);draw()});
+$('names').addEventListener('input',e=>{who(+e.target.dataset.id).name=e.target.value;save()});
+$('names').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const a=[...$('names').querySelectorAll('input')],n=a[a.indexOf(e.target)+1];n?n.focus():e.target.blur()});
+on('less',()=>{S.goal--;draw()});on('more',()=>{S.goal++;draw()});
+on('go',()=>{S.view='game';S.on=true;draw();scrollTo({top:0})});
+draw();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S}));
+const back=d=>{if(ok(d?.S)){S=d.S;draw()}};
+hot?.ready?hot.ready(back):back(hot?.data);
+}
+</script></body></html>
